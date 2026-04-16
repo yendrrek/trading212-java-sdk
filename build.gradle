@@ -1,0 +1,81 @@
+plugins {
+    id 'java-library'
+    id 'groovy'
+    id 'com.vanniktech.maven.publish' version '0.36.0'
+}
+
+group = 'io.github.yendrrek'
+version = '0.1.0'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    withSourcesJar()
+    withJavadocJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs.add('-parameters')
+    options.encoding = 'UTF-8'
+}
+
+dependencies {
+    api 'com.fasterxml.jackson.core:jackson-databind:2.17.0'
+    api 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.17.0'
+
+    implementation 'dev.failsafe:failsafe:3.3.2'
+    implementation 'org.slf4j:slf4j-api:2.0.12'
+
+    testImplementation 'org.spockframework:spock-core:2.3-groovy-4.0'
+    testImplementation 'org.apache.groovy:groovy:4.0.15'
+    testImplementation 'org.wiremock:wiremock:3.13.2'
+    testImplementation 'ch.qos.logback:logback-classic:1.4.14'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+javadoc {
+    options.with {
+        addBooleanOption 'html5', true
+        addBooleanOption 'Xdoclint:none', true
+    }
+}
+
+mavenPublishing {
+    publishToMavenCentral()
+    signAllPublications()
+
+    pom {
+        name = 'Trading 212 Java SDK'
+        description = 'Production-grade Java 21 SDK for the Trading 212 Public API (v0)'
+        url = 'https://github.com/yourname/trading212-java-sdk'
+
+        licenses {
+            license {
+                name = 'Apache License 2.0'
+                url = 'https://opensource.org/licenses/Apache-2.0'
+            }
+        }
+
+        developers {
+            developer {
+                id = 'yendrrek'
+                name = 'Andrzej Piontek'
+                email = 'yendrrek@pm.me'
+            }
+        }
+
+        scm {
+            url = 'https://github.com/yendrrek/trading212-java-sdk'
+            connection = 'scm:git:git://github.com/yendrrek/trading212-java-sdk.git'
+            developerConnection = 'scm:git:ssh://git@github.com/yendrrek/trading212-java-sdk.git'
+        }
+    }
+}
