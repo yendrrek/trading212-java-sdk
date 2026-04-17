@@ -1,12 +1,12 @@
 plugins {
     id 'java-library'
     id 'groovy'
-    id 'com.diffplug.spotless' version '8.4.0'
-    id 'com.vanniktech.maven.publish' version '0.36.0'
+    id 'com.diffplug.spotless'
+    id 'com.vanniktech.maven.publish'
 }
 
 group = 'io.github.yendrrek'
-version = '0.1.1'
+version = '0.1.2'
 
 repositories {
     mavenCentral()
@@ -26,16 +26,16 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 dependencies {
-    api 'com.fasterxml.jackson.core:jackson-databind:2.21.2'
-    api 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.21.2'
+    api 'com.fasterxml.jackson.core:jackson-databind:_'
+    api 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:_'
 
-    implementation 'dev.failsafe:failsafe:3.3.2'
-    implementation 'org.slf4j:slf4j-api:2.0.17'
+    implementation 'dev.failsafe:failsafe:_'
+    implementation 'org.slf4j:slf4j-api:_'
 
-    testImplementation 'org.spockframework:spock-core:2.4-groovy-5.0'
-    testImplementation 'org.apache.groovy:groovy:5.0.5'
-    testImplementation 'org.wiremock:wiremock:3.13.2'
-    testImplementation 'ch.qos.logback:logback-classic:1.5.32'
+    testImplementation 'org.spockframework:spock-core:_'
+    testImplementation 'org.apache.groovy:groovy:_'
+    testImplementation 'org.wiremock:wiremock:_'
+    testImplementation 'ch.qos.logback:logback-classic:_'
 }
 
 test {
@@ -45,7 +45,7 @@ test {
 javadoc {
     options.with {
         addBooleanOption 'html5', true
-        addBooleanOption 'Xdoclint:none', true
+        addBooleanOption 'Xdoclint:none:_', true
     }
 }
 

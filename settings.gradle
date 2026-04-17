@@ -1,1 +1,13 @@
+pluginManagement {
+    repositories {
+        mavenCentral()
+        mavenLocal()
+        gradlePluginPortal()
+    }
+}
+
+plugins {
+    id 'de.fayard.refreshVersions' version '0.60.6'
+}
+
 rootProject.name = 'trading212-java-sdk'
