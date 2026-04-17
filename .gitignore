@@ -41,3 +41,9 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+/.claude/skills/project-roadmap/references/full-plan.md
+/.claude/skills/api-docs/references/full-spec.md
+/.claude/skills/api-docs/SKILL.md
+/.claude/skills/no-code/SKILL.md
+/.claude/skills/project-roadmap/SKILL.md
+/.claude/skills/api-docs/references/trading212-api-schema.json
