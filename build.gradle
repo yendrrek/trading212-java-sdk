@@ -6,7 +6,7 @@ plugins {
 }
 
 group = 'io.github.yendrrek'
-version = '0.1.3'
+version = '0.1.4'
 
 repositories {
     mavenCentral()
@@ -36,6 +36,8 @@ dependencies {
     testImplementation 'org.apache.groovy:groovy:_'
     testImplementation 'org.wiremock:wiremock:_'
     testImplementation 'ch.qos.logback:logback-classic:_'
+
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 test {

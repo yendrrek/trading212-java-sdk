@@ -10,6 +10,7 @@ build/
 .idea/jarRepositories.xml
 .idea/compiler.xml
 .idea/libraries/
+/.idea/php.xml
 *.iws
 *.iml
 *.ipr
@@ -41,9 +42,13 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
 /.claude/skills/project-roadmap/references/full-plan.md
 /.claude/skills/api-docs/references/full-spec.md
 /.claude/skills/api-docs/SKILL.md
 /.claude/skills/no-code/SKILL.md
 /.claude/skills/project-roadmap/SKILL.md
 /.claude/skills/api-docs/references/trading212-api-schema.json
+CLAUDE.md
+/.claude/skills/spock/SKILL.md
+/docs-learning/
